@@ -1,6 +1,6 @@
-[English](README.md) | [日本語](README.ja.md)
-
 # Kria KV260 Real-Time Karman Vortex Simulation (D2Q9 LBM)
+
+**Language:** [English](./README.md) | 日本語
 
 AMD Kria KV260 Vision AI Starter Kit を用いた，2次元9速度モデル（D2Q9）の格子ボルツマン法（LBM）によるカルマン渦列の流れをリアルタイムで描画するプロジェクトです．
 
