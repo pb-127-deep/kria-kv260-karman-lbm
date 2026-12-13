@@ -8,7 +8,7 @@ This project implements a real-time fluid simulation and visualization of a Kár
 
 [![Karman Vortex Demo](images/karman_speed_comparison_512x320.png)]
 
-https://github.com/user-attachments/assets/913e1b37-bb51-488d-a7e4-16bb60c06dd4
+https://github.com/user-attachments/assets/1b99cba1-96be-43eb-a599-2564d0701502
 
 ### What Makes This Project Unique
 While the Kria KV260 is typically marketed as a platform for edge AI and computer vision, this project repurposes the board away from AI acceleration to build a **self-contained, on-chip high-speed fluid simulator**. By leveraging the Kria's high-speed on-chip memory (UltraRAM) and FPGA parallel processing, external DDR memory access during simulation steps is virtually eliminated.
