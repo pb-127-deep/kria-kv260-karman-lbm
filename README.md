@@ -11,9 +11,15 @@ This project implements a real-time fluid simulation and visualization of a Kár
 https://github.com/user-attachments/assets/1b99cba1-96be-43eb-a599-2564d0701502
 
 ### What Makes This Project Unique
-While the Kria KV260 is typically marketed as a platform for edge AI and computer vision, this project repurposes the board away from AI acceleration to build a **self-contained, on-chip high-speed fluid simulator**. By leveraging the Kria's high-speed on-chip memory (UltraRAM) and FPGA parallel processing, external DDR memory access during simulation steps is virtually eliminated.
+While the Kria KV260 is commonly used for edge AI and computer vision applications, this project explores a different use case by implementing a self-contained, FPGA-based fluid simulation system.
 
-Through hardware parallel pipelining and custom data packing, the design achieves **over 500 steps/sec real-time computation** at a clean 125 MHz clock frequency, along with **24+ hours of rock-solid continuous operation** on actual hardware. Total board power consumption increases by only ~2W between idle and active computation.
+The design utilizes the KV260's on-chip UltraRAM resources together with FPGA parallel processing to retain the simulation working set on-chip, greatly reducing dependence on external DDR memory during simulation steps.
+
+For a simulation grid of 512 × 160 cells, the hardware achieves over 500 simulation steps per second at a stable 125 MHz clock frequency through a combination of parallel pipelining and compact data organization.
+
+The design has also demonstrated reliable continuous operation for more than 24 hours on physical hardware. Measured board-level power consumption increases by approximately 2 W between idle and active simulation operation.
+
+Rather than targeting maximum computational throughput, the project focuses on demonstrating how moderate FPGA resources can be used to achieve real-time fluid simulation with predictable performance, low memory bandwidth requirements, and modest power consumption.
 
 ## Repository Structure
 
@@ -52,6 +58,8 @@ Through hardware parallel pipelining and custom data packing, the design achieve
   * Separates memory interfaces across distinct ports—initial data (`HP1`), rendered output (`HP3`), and cylinder mask / color LUT (`HPC1`)—to avoid routing congestion and improve timing closure and bus efficiency.
 * **CPU Reference Comparison Mode**
   * Simply changing command-line arguments switches between the FPGA hardware kernel and a multi-threaded CPU implementation (OpenMP) using identical quantization precision and boundary conditions for direct visual and speed comparison.
+* **Scaling Resolution Beyond 512 × 160 (Design Trade-offs)**
+  * While 14 of the KV260's 64 UltraRAM blocks remain unused, scaling the grid resolution up to 512 × 192 (using 60 blocks) is theoretically possible without sacrificing 20-bit precision. However, pushing UltraRAM utilization above 90% would likely cause severe routing congestion and timing closure challenges, making 512 × 160 (50 blocks) the practical sweet spot.  
 
 ## Getting Started
 
@@ -105,10 +113,9 @@ After the final reboot, clone the repository, install the firmware, and launch t
 
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/pb-127-deep/kria-kv260-karman-lbm.git
    cd kria-kv260-karman-lbm
    ```
-   *(Note: Replace `username` with your GitHub username when publishing.)*
 
 2. **Deploy Firmware Files**
    Copy the pre-built hardware binaries to `/usr/lib/firmware/xilinx/karman/` (alternatively, you can run `make install-fw`).
