@@ -141,7 +141,7 @@ After the final reboot, clone the repository, install the firmware, and launch t
    Running `run_karman.sh` unloads any active overlays, loads the `karman` bitstream via `xmutil loadapp karman`, verifies device recognition with `xbutil examine`, and starts the simulation. Press `q` or `ESC` in the display window to exit.
    ```bash
    chmod +x scripts/run_karman.sh
-   ./scripts/run_karman.sh
+   sudo ./scripts/run_karman.sh
    ```
 
 ## Running the Tests
@@ -174,6 +174,11 @@ Follow these steps to regenerate the hardware binaries after modifying the Vitis
      -o karman.xclbin export.xo \
      --config design_utils.cfg
    ```
+　 ```bash
+   echo "Extracting bit.bin from xclbin..."
+   xclbinutil --dump-section BITSTREAM:RAW:karman.bit.bin --input karman.xclbin
+   echo "Done!"
+　 ```   
 
    **Important: `design_utils.cfg` Configuration**
    Ensure `design_utils.cfg` contains the following settings to distribute AXI port bandwidth (`HP1` / `HP3` / `HPC1`) and apply the Vivado implementation strategy for improved post-route timing closure:
@@ -189,20 +194,20 @@ Follow these steps to regenerate the hardware binaries after modifying the Vitis
    ```
 
 3. **Generate `.bit.bin` and `.dtbo`**
-コードは注意してご使用ください。
+
 Use Vivado / bootgen and the Device Tree Compiler (dtc) on the generated hardware export (.xsa) to create karman.bit.bin and karman.dtbo, then transfer them along with shell.json to your KV260.
 
 Deployment
 
-• Notes on Extended Continuous Operation
-	• By default, the program is configured to run for 500,000,000 steps (approximately 200 hours at 500 steps/sec).
-	• For long-duration tests, ensure the KV260 cooling fan is functioning properly and use a terminal multiplexer such as tmux or screen when running over SSH.
+* **Notes on Extended Continuous Operation**
+  * By default, the program is configured to run for 500,000,000 steps (approximately 200 hours at 500 steps/sec).
+  * For long-duration tests, ensure the KV260 cooling fan is functioning properly and use a terminal multiplexer such as tmux or screen when running over SSH.
 
 Built With
 
-• Vitis HLS / Vitis 2022.2 - High-Level Synthesis and hardware linking
-• XRT (Xilinx Runtime) - Host-FPGA control and memory management
-• OpenCV - Frame upscaling and real-time HDMI display output
+* Vitis HLS / Vitis 2022.2 - High-Level Synthesis and hardware linking
+* XRT (Xilinx Runtime) - Host-FPGA control and memory management
+* OpenCV - Frame upscaling and real-time HDMI display output
 
 Contributing
 
@@ -211,14 +216,14 @@ Please note that the author is not a professional FPGA or software engineer, and
 
 License
 
-• Source Code & Scripts (Vitis HLS, C++, Tcl, Shell, Makefile): Released under the MIT License.
-• Pre-built Binaries (.xclbin, .bit.bin, .dtbo): Generated using AMD Vitis/Vivado. These files contain AMD/Xilinx proprietary IP and are provided solely for execution on targeted AMD/Xilinx hardware platforms in accordance with AMD's terms and conditions.
+* **Source Code & Scripts (Vitis HLS, C++, Tcl, Shell, Makefile):** Released under the MIT License.
+* **Pre-built Binaries (.xclbin, .bit.bin, .dtbo):** Generated using AMD Vitis/Vivado. These files contain AMD/Xilinx proprietary IP and are provided solely for execution on targeted AMD/Xilinx hardware platforms in accordance with AMD's terms and conditions.
 
 Acknowledgments
 
-• ACRi Room: For providing an invaluable environment to work with real FPGA hardware during the early stages of my FPGA learning journey (since September 2024).
-• "FPGA Programming Taizen: Xilinx Edition, 2nd Ed." (by Masaru Kobayashi): A foundational guide that supported my learning from the ground up.
-• Open-Source & Freeware Communities: Grateful to GitHub and all communities that freely share development tools and technical knowledge.
-• My Family: Heartfelt thanks to my family—especially my wife—for warmly supporting my daily trial and error.
+* **ACRi Room:** For providing an invaluable environment to work with real FPGA hardware during the early stages of my FPGA learning journey (since September 2024).
+* **"FPGA Programming Taizen: Xilinx Edition, 2nd Ed." (by Masaru Kobayashi):** A foundational guide that supported my learning from the ground up.
+* **Open-Source & Freeware Communities:** Grateful to GitHub and all communities that freely share development tools and technical knowledge.
+* **My Family:** Heartfelt thanks to my family—especially my wife—for warmly supporting my daily trial and error.
 
 
