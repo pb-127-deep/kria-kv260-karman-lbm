@@ -11,7 +11,7 @@ AMD Kria KV260 Vision AI Starter Kit を用いた，2次元9速度モデル（D2
 https://github.com/user-attachments/assets/1b99cba1-96be-43eb-a599-2564d0701502
 
 ### プロジェクトの「意外性」
-Kria KV260は一般的にエッジAIやコンピュータビジョンの用途で使用されますが，本プロジェクトでは「AIアクセラレータ」としての使用ではなく，自己完結型のFPGAベースの流体シミュレーションシの実装に取り組んでいます．
+Kria KV260は一般的にエッジAIやコンピュータビジョンの用途で使用されますが，本プロジェクトでは「AIアクセラレータ」としての使用ではなく，**自己完結型のFPGAベースの流体シミュレーションシの実装**に取り組みました．
 設計では，**Kriaが持つ高速オンチップメモリ（UltraRAM）とFPGAの並列計算を使うことで，シミュレーションの作業データをオンチップ上に保持し，外部DDRメモリへのアクセスを大幅に低減**しています．
 512 × 160セルのシミュレーション格子において，並列パイプライン処理とコンパクトなデータ構造を組み合わせることで，125 MHzの安定したクロック周波数で毎秒500ステップ以上のシミュレーション処理を達成しています．
 また，実機ハードウェア上で24時間以上の安定した連続稼働も実証しています．実測されたボードレベルの消費電力は，アイドル状態からシミュレーション稼働状態への移行で約2Wの増加にとどまっています．
@@ -44,7 +44,7 @@ Kria KV260は一般的にエッジAIやコンピュータビジョンの用途�
 ## Architecture Overview
 
 * **オンチップ完結型のデータ保持（Cell180 / Cell360 パッキング）**
-  * 2次元9速度（D2Q9）モデルの9方向の分布関数から，平衡状態との差分だけを抽出し，1方向あたり20bit（1セル合計20bit × 9方向=180bit）の固定小数点データに圧縮（量子化）．
+  * 2次元9速度（D2Q9）モデルの9方向の分布関数から，平衡状態との差分だけを抽出し，1方向あたり20bit（1セル合計20bit × 9方向=180bit）の固定小数点データに圧縮（量子化）することで，計算精度を向上．
   * 2セル分（360bit）を1ワードとしてまとめることで，KV260搭載の UltraRAM（50ブロック使用）に全 81,920 セルを格納し，計算ステップごとのDDR読み書きをなくし，高速化を実現．
 * **3ラインバッファによる並進（Streaming）処理**
   * 隣接セルからのデータ収集をFPGA内メモリ（BRAM）上の3行分の循環バッファで行い，データを順にずらしながら処理することで，同じメモリ領域の上書き更新時に起きるデータ競合を防止．
@@ -137,7 +137,7 @@ Kria KV260は一般的にエッジAIやコンピュータビジョンの用途�
    同梱の `run_karman.sh` を実行すると，既存アプリのアンロード，`xmutil loadapp karman` による回路書き込み，`xbutil examine` での認識確認の後，シミュレーションが起動します．終了する場合はウィンドウ上で `q` または `ESC` キーを押してください．
    ```bash
    chmod +x scripts/run_karman.sh
-   ./scripts/run_karman.sh
+   sudo ./scripts/run_karman.sh
    ```
 
 ## Running the tests
@@ -183,6 +183,11 @@ Vitis HLS ソースコード（`Karman_hls.cpp`）を変更してハードウェ
    [vivado]
    prop=run.impl_1.STRATEGY=Performance_ExplorePostRoutePhysOpt
    ```
+　 ```bash
+   echo "Extracting bit.bin from xclbin..."
+   xclbinutil --dump-section BITSTREAM:RAW:karman.bit.bin --input karman.xclbin
+   echo "Done!"
+　 ```
 
 3. **`.bit.bin` と `.dtbo` の生成**
    生成されたハードウェアエクスポート（`.xsa`）から Vivado / `bootgen` および Device Tree Compiler (`dtc`) を用いて `karman.bit.bin` と `karman.dtbo` を作成し，`shell.json` とともに KV260 へ転送します．
