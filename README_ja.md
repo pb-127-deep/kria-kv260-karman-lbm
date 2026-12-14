@@ -32,7 +32,7 @@ Kria KV260は一般的にエッジAIやコンピュータビジョンの用途�
 ├── host/
 │   └── main.cpp                                 # ホスト側 C++ アプリケーション (XRT + OpenCV)
 ├── images/
-│   └── karman_speed_comparison_512x320.png      # png
+│   └── karman_speed_comparison_512x320.png      # 速度比較のスクリーンショット
 ├── hardware/
 │   ├── karman.xclbin                            # ビルド済み XRT カーネルバイナリ
 │   ├── karman.bit.bin                           # ビルド済み FPGA ビットストリーム
@@ -41,12 +41,12 @@ Kria KV260は一般的にエッジAIやコンピュータビジョンの用途�
 ├── scripts/
 │   ├── build_xclbin.sh                          # v++ リンクコマンド例
 │   └── run_karman.sh                            # KV260 実機でのファームウェアロード＆実行スクリプト
-├── images/
-│   └── karman_fpga_vs_cpu_512x320.mp4           # mp4
+├── videos/
+│   └── karman_fpga_vs_cpu_512x320.mp4           # 実証ビデオ(FPGA vs CPU)
 ├── Makefile                                     # ホストアプリケーションビルド用 Makefile
 ├── LICENSE                                      # ライセンスファイル (MIT License)
 ├── README.md                                    # 英語版 README
-└── README.ja.md                                 # 日本語版 README（本ファイル）
+└── README_ja.md                                 # 日本語版 README（本ファイル）
 ```
 
 ## Architecture Overview
@@ -199,7 +199,7 @@ Vitis HLS ソースコード（`Karman_hls.cpp`）を変更してハードウェ
    ```
 
 3. **`.dtbo` の生成（および .xsa からの作成手順）**
-   生成されたハードウェアエクスポート（`.xsa`）から Vivado / `bootgen` および Device Tree Compiler (`dtc`) を用いて `karman.dtbo` を作成し，`shell.json` とともに KV260 へ転送します．
+   生成されたハードウェアエクスポート（.xsa）から Vitis / XSCT および Device Tree Compiler (dtc) を用いて karman.dtbo を作成し，`shell.json` とともに KV260 へ転送します．
 
 ## Deployment
 
