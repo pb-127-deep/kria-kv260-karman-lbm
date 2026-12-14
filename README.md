@@ -6,7 +6,7 @@ This project implements a real-time fluid simulation and visualization of a Kár
 
 # Demo
 
-[![Karman Vortex Demo](images/karman_speed_comparison_512x320.png)]
+![Karman Vortex Demo](images/karman_speed_comparison_512x320.png)
 
 https://github.com/user-attachments/assets/1b99cba1-96be-43eb-a599-2564d0701502
 
@@ -26,23 +26,27 @@ Rather than targeting maximum computational throughput, the project focuses on d
 ```text
 .
 ├── hls/
-│   ├── Karman_hls.cpp        # Vitis HLS kernel source code
-│   ├── run_hls.tcl           # Tcl script for Vitis HLS synthesis & export.xo generation
-│   └── design_utils.cfg      # AXI port assignment & Vivado optimization settings for v++ linking
+│   ├── Karman_hls.cpp                           # Vitis HLS kernel source code
+│   ├── run_hls.tcl                              # Tcl script for Vitis HLS synthesis & export.xo generation
+│   └── design_utils.cfg                         # AXI port assignment & Vivado optimization settings for v++ linking
 ├── host/
-│   └── main.cpp              # Host-side C++ application (XRT + OpenCV)
+│   └── main.cpp                                 # Host-side C++ application (XRT + OpenCV)
+├── images/
+│   └── karman_speed_comparison_512x320.png      # png
 ├── hardware/
-│   ├── karman.xclbin         # Pre-built XRT kernel binary
-│   ├── karman.bit.bin        # Pre-built FPGA bitstream
-│   ├── karman.dtbo           # Pre-built Device Tree Overlay
-│   └── shell.json            # Configuration file for xmutil loading
+│   ├── karman.xclbin                            # Pre-built XRT kernel binary
+│   ├── karman.bit.bin                           # Pre-built FPGA bitstream
+│   ├── karman.dtbo                              # Pre-built Device Tree Overlay
+│   └── shell.json                               # Configuration file for xmutil loading
 ├── scripts/
-│   ├── build_xclbin.sh       # Example v++ linking command script
-│   └── run_karman.sh         # Firmware loading & execution script on KV260 hardware
-├── Makefile                  # Makefile for building the host application
-├── LICENSE                   # License file (MIT License)
-├── README.md                 # English README (this file)
-└── README.ja.md              # Japanese README
+│   ├── build_xclbin.sh                          # Example v++ linking command script
+│   └── run_karman.sh                            # Firmware loading & execution script on KV260 hardware
+├── images/
+│   └── karman_fpga_vs_cpu_512x320.mp4           # mp4
+├── Makefile                                     # Makefile for building the host application
+├── LICENSE                                      # License file (MIT License)
+├── README.md                                    # English README (this file)
+└── README.ja.md                                 # Japanese README
 ```
 
 ## Architecture Overview
@@ -194,9 +198,9 @@ Follow these steps to regenerate the hardware binaries after modifying the Vitis
    prop=run.impl_1.STRATEGY=Performance_ExplorePostRoutePhysOpt
    ```
 
-3. **Generate `.bit.bin` and `.dtbo`**
+3. **Generate `.dtbo`**
 
-Use Vivado / bootgen and the Device Tree Compiler (dtc) on the generated hardware export (.xsa) to create karman.bit.bin and karman.dtbo, then transfer them along with shell.json to your KV260.
+Use Vivado / bootgen and the Device Tree Compiler (dtc) on the generated hardware export (.xsa) to create karman.dtbo, then transfer them along with shell.json to your KV260.
 
 Deployment
 
