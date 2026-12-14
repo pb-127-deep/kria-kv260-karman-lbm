@@ -171,6 +171,12 @@ Vitis HLS ソースコード（`Karman_hls.cpp`）を変更してハードウェ
      --config design_utils.cfg
    ```
 
+   ```bash
+   echo "Extracting bit.bin from xclbin..."
+   xclbinutil --dump-section BITSTREAM:RAW:karman.bit.bin --input karman.xclbin
+   echo "Done!"
+   ```
+
    **重要: `design_utils.cfg` の設定内容**
    AXIポートの帯域分散（`HP1` / `HP3` / `HPC1` への割り当て）と，配置配線後のタイミング収束を高める Vivado 実装戦略を指定するため，`design_utils.cfg` に以下の内容を記述しておきます．
    ```ini
