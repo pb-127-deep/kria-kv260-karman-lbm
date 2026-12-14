@@ -8,7 +8,7 @@ AMD Kria KV260 Vision AI Starter Kit を用いた，2次元9速度モデル（D2
 
 ![Karman Vortex Demo](images/karman_speed_comparison_512x320.png)
 
-https://github.com/user-attachments/assets/1b99cba1-96be-43eb-a599-2564d0701502
+https://github.com/user-attachments/assets/0b028c87-dfcb-457d-a1f7-8bb94b021a03
 
 ### プロジェクトの「意外性」
 Kria KV260は一般的にエッジAIやコンピュータビジョンの用途で使用されますが，本プロジェクトでは「AIアクセラレータ」としての使用ではなく，**自己完結型のFPGAベースの流体シミュレーションの実装**に取り組みました．
