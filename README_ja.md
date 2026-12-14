@@ -6,12 +6,12 @@ AMD Kria KV260 Vision AI Starter Kit を用いた，2次元9速度モデル（D2
 
 # Demo
 
-[![Karman Vortex Demo](images/karman_speed_comparison_512x320.png)]
+![Karman Vortex Demo](images/karman_speed_comparison_512x320.png)
 
 https://github.com/user-attachments/assets/1b99cba1-96be-43eb-a599-2564d0701502
 
 ### プロジェクトの「意外性」
-Kria KV260は一般的にエッジAIやコンピュータビジョンの用途で使用されますが，本プロジェクトでは「AIアクセラレータ」としての使用ではなく，**自己完結型のFPGAベースの流体シミュレーションシの実装**に取り組みました．
+Kria KV260は一般的にエッジAIやコンピュータビジョンの用途で使用されますが，本プロジェクトでは「AIアクセラレータ」としての使用ではなく，**自己完結型のFPGAベースの流体シミュレーションの実装**に取り組みました．
 
 設計では，**Kriaが持つ高速オンチップメモリ（UltraRAM）とFPGAの並列計算を使うことで，シミュレーションの作業データをオンチップ上に保持し，外部DDRメモリへのアクセスを大幅に低減**しています．
 
@@ -26,23 +26,27 @@ Kria KV260は一般的にエッジAIやコンピュータビジョンの用途�
 ```text
 .
 ├── hls/
-│   ├── Karman_hls.cpp        # Vitis HLS カーネルソースコード
-│   ├── run_hls.tcl           # Vitis HLS 合成・export.xo 生成用 Tcl スクリプト
-│   └── design_utils.cfg      # v++ リンク用 AXIポート割り当て・Vivado最適化設定
+│   ├── Karman_hls.cpp                           # Vitis HLS カーネルソースコード
+│   ├── run_hls.tcl                              # Vitis HLS 合成・export.xo 生成用 Tcl スクリプト
+│   └── design_utils.cfg                         # v++ リンク用 AXIポート割り当て・Vivado最適化設定
 ├── host/
-│   └── main.cpp              # ホスト側 C++ アプリケーション (XRT + OpenCV)
+│   └── main.cpp                                 # ホスト側 C++ アプリケーション (XRT + OpenCV)
+├── images/
+│   └── karman_speed_comparison_512x320.png      # png
 ├── hardware/
-│   ├── karman.xclbin         # ビルド済み XRT カーネルバイナリ
-│   ├── karman.bit.bin        # ビルド済み FPGA ビットストリーム
-│   ├── karman.dtbo           # ビルド済み デバイスツリーオーバーレイ
-│   └── shell.json            # xmutil ロード用設定ファイル
+│   ├── karman.xclbin                            # ビルド済み XRT カーネルバイナリ
+│   ├── karman.bit.bin                           # ビルド済み FPGA ビットストリーム
+│   ├── karman.dtbo                              # ビルド済み デバイスツリーオーバーレイ
+│   └── shell.json                               # xmutil ロード用設定ファイル
 ├── scripts/
-│   ├── build_xclbin.sh       # v++ リンクコマンド例
-│   └── run_karman.sh         # KV260 実機でのファームウェアロード＆実行スクリプト
-├── Makefile                  # ホストアプリケーションビルド用 Makefile
-├── LICENSE                   # ライセンスファイル (MIT License)
-├── README.md                 # 英語版 README
-└── README.ja.md              # 日本語版 README（本ファイル）
+│   ├── build_xclbin.sh                          # v++ リンクコマンド例
+│   └── run_karman.sh                            # KV260 実機でのファームウェアロード＆実行スクリプト
+├── images/
+│   └── karman_fpga_vs_cpu_512x320.mp4           # mp4
+├── Makefile                                     # ホストアプリケーションビルド用 Makefile
+├── LICENSE                                      # ライセンスファイル (MIT License)
+├── README.md                                    # 英語版 README
+└── README.ja.md                                 # 日本語版 README（本ファイル）
 ```
 
 ## Architecture Overview
@@ -58,7 +62,7 @@ Kria KV260は一般的にエッジAIやコンピュータビジョンの用途�
   * 初期データ（HP1ポート），描画出力（HP3ポート），円柱マスク・カラーLUT（HPC1ポート）のメモリポートを分離し，配線混雑を避けることでタイミング収束性とバス効率を向上．
 * **CPUリファレンス実装との比較モード**
   * プログラム起動時の引数を変えるだけで，同じ量子化精度や境界条件を使ったCPU（OpenMP並列処理）版とFPGA版の動作を切り替えて比較が可能．
-* ** 画像分解能 512 × 160超への挑戦 **
+* **画像分解能 512 × 160超への挑戦**
   * 今回は ultraRAM を50ブロック使用しましたが，KV260には14ブロック残っています．原理的には画像分解能を 512 × 192 まで上げ，ultraRAM を60ブロック使用という可能性がありますが，タイミング収束と配線混雑の難易度が急激に増加すると推測．
 
 ## Getting Started
@@ -193,14 +197,9 @@ Vitis HLS ソースコード（`Karman_hls.cpp`）を変更してハードウェ
    [vivado]
    prop=run.impl_1.STRATEGY=Performance_ExplorePostRoutePhysOpt
    ```
-　 ```bash
-   echo "Extracting bit.bin from xclbin..."
-   xclbinutil --dump-section BITSTREAM:RAW:karman.bit.bin --input karman.xclbin
-   echo "Done!"
-　 ```
 
-3. **`.bit.bin` と `.dtbo` の生成**
-   生成されたハードウェアエクスポート（`.xsa`）から Vivado / `bootgen` および Device Tree Compiler (`dtc`) を用いて `karman.bit.bin` と `karman.dtbo` を作成し，`shell.json` とともに KV260 へ転送します．
+3. **`.dtbo` の生成（および .xsa からの作成手順）**
+   生成されたハードウェアエクスポート（`.xsa`）から Vivado / `bootgen` および Device Tree Compiler (`dtc`) を用いて `karman.dtbo` を作成し，`shell.json` とともに KV260 へ転送します．
 
 ## Deployment
 
@@ -210,8 +209,8 @@ Vitis HLS ソースコード（`Karman_hls.cpp`）を変更してハードウェ
 
 ## Built With
 
-* [Vitis HLS / Vitis 2022.2](https://xilinx.com) - 高位合成およびハードウェアリンク
-* [XRT (Xilinx Runtime)](https://github.com) - ホストCPUとFPGAカーネル間の制御・メモリ管理
+* [Vitis HLS / Vitis 2022.2](https://www.amd.com/ja/support/downloads/adaptive-socs-and-fpgas/development-tools/2022-2.html) - 高位合成およびハードウェアリンク
+* [XRT (Xilinx Runtime)](https://github.com/xilinx/xrt) - ホストCPUとFPGAカーネル間の制御・メモリ管理
 * [OpenCV](https://opencv.org) - 描画フレームの拡大表示およびリアルタイムHDMI出力
 
 ## Contributing（フィードバック・貢献について）
