@@ -32,7 +32,7 @@ Rather than targeting maximum computational throughput, the project focuses on d
 ├── host/
 │   └── main.cpp                                 # Host-side C++ application (XRT + OpenCV)
 ├── images/
-│   └── karman_speed_comparison_512x320.png      # png
+│   └── karman_speed_comparison_512x320.png      # Speed comparison screenshot
 ├── hardware/
 │   ├── karman.xclbin                            # Pre-built XRT kernel binary
 │   ├── karman.bit.bin                           # Pre-built FPGA bitstream
@@ -41,12 +41,12 @@ Rather than targeting maximum computational throughput, the project focuses on d
 ├── scripts/
 │   ├── build_xclbin.sh                          # Example v++ linking command script
 │   └── run_karman.sh                            # Firmware loading & execution script on KV260 hardware
-├── images/
-│   └── karman_fpga_vs_cpu_512x320.mp4           # mp4
+├── videos/
+│   └── karman_fpga_vs_cpu_512x320.mp4           # Demo video (FPGA vs CPU)
 ├── Makefile                                     # Makefile for building the host application
 ├── LICENSE                                      # License file (MIT License)
 ├── README.md                                    # English README (this file)
-└── README.ja.md                                 # Japanese README
+└── README_ja.md                                 # Japanese README
 ```
 
 ## Architecture Overview
@@ -200,31 +200,32 @@ Follow these steps to regenerate the hardware binaries after modifying the Vitis
 
 3. **Generate `.dtbo`**
 
-Use Vivado / bootgen and the Device Tree Compiler (dtc) on the generated hardware export (.xsa) to create karman.dtbo, then transfer them along with shell.json to your KV260.
+   Use Vitis / XSCT and the Device Tree Compiler (dtc) on the generated hardware export (.xsa) to create karman.dtbo, then transfer it along with shell.json to your KV260.
 
-Deployment
+
+## Deployment
 
 * **Notes on Extended Continuous Operation**
   * By default, the program is configured to run for 500,000,000 steps (approximately 200 hours at 500 steps/sec).
   * For long-duration tests, ensure the KV260 cooling fan is functioning properly and use a terminal multiplexer such as tmux or screen when running over SSH.
 
-Built With
+## Built With
 
-* Vitis HLS / Vitis 2022.2 - High-Level Synthesis and hardware linking
-* XRT (Xilinx Runtime) - Host-FPGA control and memory management
-* OpenCV - Frame upscaling and real-time HDMI display output
+* [Vitis HLS / Vitis 2022.2](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/development-tools/2022-2.html) - High-Level Synthesis and hardware linking
+* [XRT (Xilinx Runtime)](https://github.com/xilinx/xrt) - Host-FPGA control and memory management
+* [OpenCV](https://opencv.org) - Frame upscaling and real-time HDMI display output
 
-Contributing
+## Contributing
 
 Feedback, bug reports, documentation improvements, and experimental results with different grid sizes or boundary conditions are warmly welcomed via Issues or Pull Requests. Your contributions help improve the reproducibility and quality of this repository.
 Please note that the author is not a professional FPGA or software engineer, and therefore cannot provide individual technical support, troubleshooting, or assistance with environment setup and build errors. Thank you for your understanding.
 
-License
+## License
 
 * **Source Code & Scripts (Vitis HLS, C++, Tcl, Shell, Makefile):** Released under the MIT License.
 * **Pre-built Binaries (.xclbin, .bit.bin, .dtbo):** Generated using AMD Vitis/Vivado. These files contain AMD/Xilinx proprietary IP and are provided solely for execution on targeted AMD/Xilinx hardware platforms in accordance with AMD's terms and conditions.
 
-Acknowledgments
+## Acknowledgments
 
 * **ACRi Room:** For providing an invaluable environment to work with real FPGA hardware during the early stages of my FPGA learning journey (since September 2024).
 * **"FPGA Programming Taizen: Xilinx Edition, 2nd Ed." (by Masaru Kobayashi):** A foundational guide that supported my learning from the ground up.
