@@ -174,11 +174,12 @@ Follow these steps to regenerate the hardware binaries after modifying the Vitis
      -o karman.xclbin export.xo \
      --config design_utils.cfg
    ```
-　 ```bash
+
+   ```bash
    echo "Extracting bit.bin from xclbin..."
    xclbinutil --dump-section BITSTREAM:RAW:karman.bit.bin --input karman.xclbin
    echo "Done!"
-　 ```   
+   ```
 
    **Important: `design_utils.cfg` Configuration**
    Ensure `design_utils.cfg` contains the following settings to distribute AXI port bandwidth (`HP1` / `HP3` / `HPC1`) and apply the Vivado implementation strategy for improved post-route timing closure:
