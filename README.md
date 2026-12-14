@@ -8,7 +8,7 @@ This project implements a real-time fluid simulation and visualization of a Kár
 
 ![Karman Vortex Demo](images/karman_speed_comparison_512x320.png)
 
-https://github.com/user-attachments/assets/1b99cba1-96be-43eb-a599-2564d0701502
+https://github.com/user-attachments/assets/0b028c87-dfcb-457d-a1f7-8bb94b021a03
 
 ### What Makes This Project Unique
 While the Kria KV260 is commonly used for edge AI and computer vision applications, this project explores a different use case by implementing a self-contained, FPGA-based fluid simulation system.
